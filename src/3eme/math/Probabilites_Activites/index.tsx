@@ -6,15 +6,17 @@ import {
 import { Img } from "@components/atoms/Img";
 import { Important, It, Note, P, S } from "@components/atoms/Texts";
 import { Activites } from "@components/doctype/Activites";
+import { Doc } from "@components/section/Doc";
 import { Exercice, SubQuestion, TP } from "@components/section/Exercice";
-import { DotLine, H4, Options } from "zefpdf-lab/ui";
+import type { ComponentChild } from "preact";
+import { Chart, DotLine, H4, Options, PageBreak } from "zefpdf-lab/ui";
 import { LaTeX } from "zefpdf-lab/ui/LaTeX";
 import { Flex } from "zefpdf-lab/ui/Layout";
 import { LI } from "zefpdf-lab/ui/List";
-import { Table, TEntry, THeader } from "zefpdf-lab/ui/Table";
+import { Table, TD, TEntry, THeader } from "zefpdf-lab/ui/Table";
 import "./index.css";
 
-const vocabulaire = "« Un événement, L’expérience, L’univers Ω, Une issue »";
+const vocabulaire = "« Un événement, l’expérience, l’univers Ω, une issue »";
 
 /** Table à compléter : une case vide à gauche, l'exemple à droite. */
 const VocabTable = ({ exemples }: { exemples: string[] }) => (
@@ -299,12 +301,163 @@ function JeuxAGratter() {
   );
 }
 
+export function TableauCroise({
+  colonnes,
+  lignes,
+  cells = [],
+  className = "",
+}: {
+  colonnes: ComponentChild[];
+  lignes: ComponentChild[];
+  cells?: ComponentChild[][];
+  className?: string;
+}) {
+  return (
+    <Table className={`table-fixed mx-auto ${className}`}>
+      <THeader content={["", ...colonnes]} />
+      {lignes.map((ligne, i) => (
+        <TEntry
+          header={ligne}
+          content={colonnes.map((_, j) => (
+            <TD className="h-5 text-center">{cells[i]?.[j] ?? <DotLine />}</TD>
+          ))}
+        />
+      ))}
+    </Table>
+  );
+}
+
+const RepartitionSalaire = () => (
+  <Exercice title="Répartition salariale">
+    <Flex align="center" gap="5mm">
+      <div className="flex-[0.8]">
+        <P>
+          Le tableau ci-contre donne les résultats d’une étude concernant le
+          statut des 90 salariés d’une entreprise en fonction du sexe de cette
+          personne.
+        </P>
+        <LI>Compléter le tableau ci-contre.</LI>
+        <S>
+          On tire au sort un salarié au hasard pour l'organisation du goûter de
+          Noël.
+        </S>
+      </div>
+      <div className="flex-1">
+        <TableauCroise
+          className="w-8/10 mx-auto"
+          colonnes={["Cadre", "Employé", "Total"]}
+          lignes={["Femme", "Homme", "Total"]}
+          cells={[
+            ["13", "16", <DotLine />],
+            [<DotLine />, "36", <DotLine />],
+            [<DotLine />, <DotLine />, <DotLine />],
+          ]}
+        />
+      </div>
+    </Flex>
+    <LI>
+      Combien y a-t-il de cadres ? Quel sera la probabilité qu'un cadre organise
+      le goûter ?
+    </LI>
+    <LI>
+      Combien y a-t-il de femmes employées ? Quel sera la probabilité qu'une
+      femme employée organise le goûter ?
+    </LI>
+    <LI>
+      J'ai entendu devant la machine à café que le responsable du goûter est une
+      femme, quelle est la probabilité que ce soit également une employée.
+    </LI>
+  </Exercice>
+);
+
+const Jeux2Dés = () => (
+  <Exercice title="Jeux de deux dés">
+    <Flex>
+      <P className={"flex-[0.5]"}>Nous allons jouer au jeu suivant :</P>
+      <Doc className="flex-1">
+        <P>
+          Chaque joueur choisit un nombre entre 2 et 12, on lance deux dés et on
+          regarde la somme des deux résultats. Si l'un des joueurs a deviné le
+          bon résultat, il marque 1 point.
+        </P>
+      </Doc>
+    </Flex>
+    <LI>Note ton nombre fétiche, celui que tu penses te faire gagner.</LI>
+    <LI>
+      Réalisons quelques parties. À ton avis, est-ce que tous les nombres ont la
+      même chance de tomber ?
+    </LI>
+    <LI>
+      Nous allons simuler tous ensemble la réalisation d'un grand nombre de
+      parties avec Excel. Qu'observe-t-on ? Est-ce cohérent avec ta réponse à la
+      question précédente ?
+    </LI>
+    <LI>
+      Sur le graphique de gauche dessine la forme du diagramme représentant le
+      nombre de fois où l'on a obtenu chaque nombre.
+    </LI>
+
+    <Chart
+      className={"w-7/9 mx-auto"}
+      config={{
+        type: "bar",
+        data: {
+          labels: Array.from({ length: 11 }, (_, k) => k + 2),
+          datasets: [
+            {
+              data: [],
+            },
+          ],
+        },
+        options: {
+          scales: {
+            y: { ticks: { display: false } },
+            x: {
+              title: {
+                text: "Somme des deux dés",
+                display: true,
+                font: { size: 18 },
+              },
+            },
+          },
+          plugins: { legend: { display: false } },
+        },
+      }}
+    />
+
+    <LI>
+      Dans le tableau de droite note le nombre de combinaisons de deux dés qui
+      nous donne chaque somme.
+    </LI>
+    <Table className={"w-19/20 mx-auto table-fixed"}>
+      <THeader
+        content={["Somme", ...Array.from({ length: 11 }, (_, k) => k + 2)]}
+      />
+
+      <TEntry header="Détail" content={Array(11).fill(<DotLine />)} />
+
+      <TEntry
+        header="Nombre de combinaisons"
+        content={Array(11).fill(<DotLine />)}
+      />
+    </Table>
+    <LI>
+      Conclure : que se passe-t-il ? Quelle est la probabilité d'obtenir un 7 ?
+      un 12 ?
+    </LI>
+  </Exercice>
+);
+
 export default function ProbabilitesActivites() {
   return (
     <Activites title="Probabilités" lang="fr">
       <De />
       <Cartes />
       <Classe />
+
+      <RepartitionSalaire />
+      <Jeux2Dés />
+      <PageBreak />
       <JeuxAGratter />
     </Activites>
   );
