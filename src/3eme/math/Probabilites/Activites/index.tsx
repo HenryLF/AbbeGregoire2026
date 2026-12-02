@@ -4,6 +4,7 @@ import {
   probabilityTicket5e,
 } from "@assets/index";
 import { Img } from "@components/atoms/Img";
+import { Qr } from "@components/atoms/Qr";
 import { Important, It, Note, P, S } from "@components/atoms/Texts";
 import { Activites } from "@components/doctype/Activites";
 import { Doc } from "@components/section/Doc";
@@ -372,8 +373,10 @@ const RepartitionSalaire = () => (
 
 const Jeux2Dés = () => (
   <Exercice title="Jeux de deux dés">
-    <Flex>
-      <P className={"flex-[0.5]"}>Nous allons jouer au jeu suivant :</P>
+    <Flex gap={"1mm"} align="center">
+      <P indent={0} className={"self-start"}>
+        Nous allons jouer au jeu suivant :
+      </P>
       <Doc className="flex-1">
         <P>
           Chaque joueur choisit un nombre entre 2 et 12, on lance deux dés et on
@@ -381,8 +384,9 @@ const Jeux2Dés = () => (
           bon résultat, il marque 1 point.
         </P>
       </Doc>
+      <Qr href="https://drive.monlycee.net/s/aWRmMg-DiR58LGn">Tableau Excel</Qr>
     </Flex>
-    <LI>Note ton nombre fétiche, celui que tu penses te faire gagner.</LI>
+    <LI>Note ton nombre fétiche, celui que tu penses va te faire gagner.</LI>
     <LI>
       Réalisons quelques parties. À ton avis, est-ce que tous les nombres ont la
       même chance de tomber ?
@@ -399,6 +403,7 @@ const Jeux2Dés = () => (
 
     <Chart
       className={"w-7/9 mx-auto"}
+      height={400}
       config={{
         type: "bar",
         data: {
@@ -434,7 +439,7 @@ const Jeux2Dés = () => (
         content={["Somme", ...Array.from({ length: 11 }, (_, k) => k + 2)]}
       />
 
-      <TEntry header="Détail" content={Array(11).fill(<DotLine />)} />
+      <TEntry header="Détail" className={"h-35"} content={Array(11).fill("")} />
 
       <TEntry
         header="Nombre de combinaisons"
