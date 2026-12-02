@@ -93,6 +93,7 @@ export { default as measurementIncertitude } from "./measurement/incertitude.svg
 export { default as measurementSignificatif } from "./measurement/significatif.svg";
 export { default as probabilityBallbox } from "./probability/ballbox.svg";
 export { default as probabilityBalls } from "./probability/balls.svg";
+export { default as probabilityCardsSpade } from "./probability/cardsSpade.png";
 export { default as probabilityDice } from "./probability/dice.jpg";
 export { default as probabilityShape } from "./probability/shape.svg";
 export { default as probabilityTicket2e } from "./probability/ticket2e.jpg";

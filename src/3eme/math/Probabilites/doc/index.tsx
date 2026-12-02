@@ -3,7 +3,7 @@ import { Img } from "@components/atoms/Img";
 import { NumberLine } from "@components/atoms/NumberLine";
 import { Note, P, S } from "@components/atoms/Texts";
 import { Problem } from "@components/section/Exercice";
-// import "@styles/base.css";
+import "@styles/base.css";
 import { Document, DotLine, Flex, LaTeX, LI } from "zefpdf-lab/ui";
 
 export const DocIntro = () => (
@@ -103,7 +103,7 @@ export const Doc2 = () => (
 export default function () {
   return (
     <Document title=" " style={{ page: "blank" }}>
-      <Flex dir="column" gap={"8mm"}>
+      <Flex dir="column" gap={"7mm"}>
         <DocIntro />
         <div className="border-b border-dashed" />
         <Doc1 />
