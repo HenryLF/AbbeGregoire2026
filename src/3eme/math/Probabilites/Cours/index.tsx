@@ -4,7 +4,7 @@ import { DotLine } from "zefpdf-lab/ui/Inputs";
 import { LaTeX } from "zefpdf-lab/ui/LaTeX";
 import { LI, UL } from "zefpdf-lab/ui/List";
 import { H1 } from "zefpdf-lab/ui/Titles";
-import { Doc1, Doc2, DocIntro } from "./doc";
+import { Doc1, Doc2, DocIntro } from "../doc";
 import "./index.css";
 
 export default function () {
