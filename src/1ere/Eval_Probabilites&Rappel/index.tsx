@@ -90,7 +90,7 @@ export default function () {
         </SubQuestion>
         <LI>
           Calculer la probabilité <LaTeX tex="p(V)" /> qu'une personne tirée au
-          hasard ait reçu le vaccin.
+          hasard ait reçu le vaccin <em>Vaccinox</em>.
         </LI>
         <NoteLines lines={3} points={1} />
 
@@ -208,7 +208,7 @@ export default function () {
 
           <LI>
             Écrire le théorème de Thalès pour notre problème c'est-à-dire la
-            relation entre <LaTeX tex="OT" />, <LaTeX tex="SH" />,{" "}
+            relation entre <LaTeX tex="TM" />, <LaTeX tex="SH" />,{" "}
             <LaTeX tex="OM" />
             et <LaTeX tex="OH" />.
             <NoteLines lines={5} points={2} />
