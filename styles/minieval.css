@@ -2,6 +2,7 @@
 
 html {
   page: blank;
+  --dotline--lineheight: 8mm;
 }
 
 @page {
