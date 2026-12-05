@@ -1,6 +1,6 @@
 import { defineConfig } from "zefpdf-lab";
 
-const target = "src/3eme/math/Probabilites/Cours";
+const target = "src/1ere/SuiteArithmetiques/MiniEval";
 // Paths are relative to this file. CLI flags (--engine, --out, --outdir,
 // --port) override these values.
 //
