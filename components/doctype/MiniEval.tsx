@@ -1,13 +1,15 @@
-import  { S } from "@components/atoms/Texts";
+import { S } from "@components/atoms/Texts";
 import "@styles/minieval.css";
+import type { ComponentChildren } from "preact";
 import { DotLine, Flex, OL } from "zefpdf-lab/ui";
 import { Document, type DocumentProps } from "zefpdf-lab/ui/Document";
 
 interface MiniEvalProps extends DocumentProps {
   count?: number;
+  factory?: (k : number)=> ComponentChildren
 }
 
-export function MiniEval({ count = 3, title, children, ...props }: MiniEvalProps) {
+export function MiniEval({ count = 3, factory, title, children, ...props }: MiniEvalProps) {
   return (
     <Document {...props} title={title}>
       <div className="minieval--container">
@@ -21,7 +23,7 @@ export function MiniEval({ count = 3, title, children, ...props }: MiniEvalProps
                   Nom : <DotLine inline />
                 </div>
               </Flex>
-              <OL>{children}</OL>
+              <OL>{factory ? factory(k) : children}</OL>
             </div>
           </>
         ))}
