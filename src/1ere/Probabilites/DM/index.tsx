@@ -125,19 +125,33 @@ export default function () {
       </EvalExercice>
 
       <Note>
-        Pour les dernières questions de chaque exercice (2.d et 4) j'attends
-        que vous utilisiez les formules du cours :
+        Pour les dernières questions de chaque exercice (2.d et 4) j'attends que
+        vous utilisiez les formules du cours :
         <UL>
           <LI className={"mb-2"}>
             Probabilité d'une union :
-            <LaTeX noFormatNumber style={{fontSize : "16px"}} tex="p(A\cup B) = p(A) + p(B) - p(A\cap B)" />
+            <LaTeX
+              noFormatNumber
+              style={{ fontSize: "16px" }}
+              tex="p(A\cup B) = p(A) + p(B) - p(A\cap B)"
+            />
           </LI>
 
           <LI>
             Probabilité conditionnelle :
-            <LaTeX noFormatNumber style={{fontSize : "16px"}} tex="p_A(B) = \Large \frac{p(A\cap B)}{p(A)}" />
+            <LaTeX
+              noFormatNumber
+              style={{ fontSize: "16px" }}
+              tex="p_A(B) = \Large \frac{p(A\cap B)}{p(A)}"
+            />
           </LI>
         </UL>
+        <P>
+          Je vous rappelle aussi que :
+          <LaTeX tex="\cup = \text{OU}" />
+          et
+          <LaTeX tex="\cap = \text{ET}" />
+        </P>
       </Note>
     </Evaluation>
   );
