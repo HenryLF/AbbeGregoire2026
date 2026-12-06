@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="77.914146mm"
+   height="64.295448mm"
+   viewBox="0 0 77.914146 64.295448"
+   version="1.1"
+   id="svg5"
+   sodipodi:docname="trinquerGraph.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     showgrid="false"
+     inkscape:zoom="0.74742565"
+     inkscape:cx="-82.282432"
+     inkscape:cy="252.86796"
+     inkscape:window-width="1920"
+     inkscape:window-height="1011"
+     inkscape:window-x="0"
+     inkscape:window-y="32"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs2">
+    <marker
+       style="overflow:visible"
+       id="Arrow1"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Arrow1"
+       markerWidth="3.0610001"
+       markerHeight="5.0559397"
+       viewBox="0 0 4.0606602 6.7071068"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid"
+       markerUnits="strokeWidth">
+      <path
+         style="fill:none;stroke:context-stroke;stroke-width:1;stroke-linecap:butt"
+         d="M 3,-3 0,0 3,3"
+         id="path5057"
+         transform="rotate(180,0.125,0)"
+         sodipodi:nodetypes="ccc" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Arrow1-3"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Arrow1"
+       markerWidth="3.0610001"
+       markerHeight="5.0559397"
+       viewBox="0 0 4.0606602 6.7071068"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:none;stroke:context-stroke;stroke-width:1;stroke-linecap:butt"
+         d="M 3,-3 0,0 3,3"
+         id="path5057-6"
+         transform="rotate(180,0.125,0)"
+         sodipodi:nodetypes="ccc" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Arrow1-5"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Arrow1"
+       markerWidth="3.0610001"
+       markerHeight="5.0559397"
+       viewBox="0 0 4.0606602 6.7071068"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:none;stroke:context-stroke;stroke-width:1;stroke-linecap:butt"
+         d="M 3,-3 0,0 3,3"
+         id="path5057-3"
+         transform="rotate(180,0.125,0)"
+         sodipodi:nodetypes="ccc" />
+    </marker>
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-41.490416,-81.331824)">
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:16.9333px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';text-align:center;text-anchor:middle;fill:#800000;stroke:none;stroke-width:3.4;stroke-linecap:square;stop-color:#000000"
+       x="47.960293"
+       y="94.582169"
+       id="text236"><tspan
+         sodipodi:role="line"
+         id="tspan234"
+         style="font-size:16.9333px;fill:#800000;stroke:none;stroke-width:3.4"
+         x="47.960293"
+         y="94.582169">A</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:16.9333px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';text-align:center;text-anchor:middle;fill:#000080;stroke-width:3.4;stroke-linecap:square;stop-color:#000000"
+       x="80.265579"
+       y="145.62727"
+       id="text240"><tspan
+         sodipodi:role="line"
+         id="tspan238"
+         style="font-size:16.9333px;fill:#000080;stroke-width:3.4"
+         x="80.265579"
+         y="145.62727">B</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:16.9333px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';text-align:center;text-anchor:middle;fill:#008000;stroke-width:3.4;stroke-linecap:square;stop-color:#000000"
+       x="114.27414"
+       y="94.573898"
+       id="text244"><tspan
+         sodipodi:role="line"
+         id="tspan242"
+         style="font-size:16.9333px;fill:#008000;stroke-width:3.4"
+         x="114.27414"
+         y="94.573898">C</tspan></text>
+    <path
+       style="fill:#800000;stroke:#800000;stroke-width:2.8;stroke-linecap:square;stroke-dasharray:none;marker-end:url(#Arrow1);stop-color:#000000"
+       d="M 50.490519,99.355933 70.427032,132.34523"
+       id="path458" />
+    <path
+       style="fill:#800000;stroke:#800000;stroke-width:2.8;stroke-linecap:square;stroke-dasharray:none;marker-end:url(#Arrow1-3);stop-color:#000000"
+       d="m 58.331092,88.128629 43.284828,0.318542"
+       id="path458-7"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="fill:#000080;stroke:#000080;stroke-width:2.8;stroke-linecap:square;stroke-dasharray:none;marker-end:url(#Arrow1-5);stop-color:#000000"
+       d="M 88.645514,132.84317 113.67869,98.857992"
+       id="path458-5"
+       sodipodi:nodetypes="cc" />
+  </g>
+</svg>

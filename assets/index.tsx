@@ -129,3 +129,5 @@ export { default as suitesErosion } from "./suites/erosion.png";
 export { default as suitesEx1Stairs } from "./suites/ex1Stairs.png";
 export { default as suitesExArithmetique } from "./suites/exArithmetique.svg";
 export { default as suitesExcelTable } from "./suites/excelTable.png";
+export { default as suitesTrinquer } from "./suites/trinquer.jpeg";
+export { default as suitesTrinquerGraph } from "./suites/trinquerGraph.svg";
