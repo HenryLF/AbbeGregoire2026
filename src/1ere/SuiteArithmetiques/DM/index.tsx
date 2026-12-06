@@ -2,9 +2,9 @@ import { suitesTrinquer, suitesTrinquerGraph } from "@assets/index";
 import { Img } from "@components/atoms/Img";
 import { Details, Important, Note, P, S } from "@components/atoms/Texts";
 import {
-    EvalExercice,
-    Evaluation,
-    NoteLines,
+  EvalExercice,
+  Evaluation,
+  NoteLines,
 } from "@components/doctype/Evaluation";
 import { SubQuestion } from "@components/section/Exercice";
 import { DotLine, Flex, H4, LaTeX, LI, PageBreak } from "zefpdf-lab/ui";
