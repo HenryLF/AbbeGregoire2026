@@ -89,14 +89,20 @@ function PointsBox({
 
 export interface NoteBoxProps extends ComponentProps {
   points: number;
-  hidden?: boolean
+  hidden?: boolean;
 }
 
 /** Grading box for one question. Its points count in the exercise total. */
 export function NoteBox({ points, hidden, style, ...props }: NoteBoxProps) {
   const exercice = useContext(ExerciceContext);
   if (exercice) exercice.points += points;
-  return <PointsBox points={points} style={mergeStyle(style, { display: hidden ? "none" : undefined })} {...props} />;
+  return (
+    <PointsBox
+      points={points}
+      style={mergeStyle(style, { display: hidden ? "none" : undefined })}
+      {...props}
+    />
+  );
 }
 
 export interface NoteLinesProps extends NoteBoxProps {
@@ -227,7 +233,9 @@ function Synthesis({
         />
         <TEntry
           content={
-            hideNoteCorrection ? [blank(total)] : [blank(total), null, blank(20)]
+            hideNoteCorrection
+              ? [blank(total)]
+              : [blank(total), null, blank(20)]
           }
         />
       </Table>
@@ -241,6 +249,7 @@ interface EvaluationProps extends DocumentProps {
    * out of the total, instead of "Note brute", "Base notation" and "Note finale"
    */
   hideNoteCorrection?: boolean;
+  suffix?: string;
 }
 
 /** Total = sum of the NoteBoxes of every non-bonus <EvalExercice> it contains. */
@@ -248,14 +257,15 @@ export function Evaluation({
   children,
   hideNoteCorrection,
   title,
+  suffix = "Évaluation",
   ...props
 }: EvaluationProps) {
-  const exercices = findElements<EvalExerciceProps>(children, [EvalExercice]).map(
-    ({ props }) => exerciceScale(props),
-  );
+  const exercices = findElements<EvalExerciceProps>(children, [
+    EvalExercice,
+  ]).map(({ props }) => exerciceScale(props));
   const total = sum(exercices.filter((e) => !e.bonus).map((e) => e.points));
   return (
-    <Document title={`${title} - Évaluation`} {...props}>
+    <Document title={`${title} - ${suffix}`} {...props}>
       <SummaryContext.Provider value={exercices}>
         <Synthesis total={total} hideNoteCorrection={hideNoteCorrection} />
         {children}

@@ -32,6 +32,7 @@ export { default as chemistryStateChangeMolecules } from "./chemistry/stateChang
 export { default as chemistryStateTransition } from "./chemistry/stateTransition.svg";
 export { default as chemistryTemperatureColdHot } from "./chemistry/temperatureColdHot.svg";
 export { default as chemistryWaterStates } from "./chemistry/waterStates.svg";
+export { default as equationsProblemFlower } from "./equations/problemFlower.svg";
 export { default as functionsAbriPiscine } from "./functions/abri-piscine.png";
 export { default as functionsDecrEx } from "./functions/decr-ex.png";
 export { default as functionsExCalc1 } from "./functions/ex-calc1.png";
