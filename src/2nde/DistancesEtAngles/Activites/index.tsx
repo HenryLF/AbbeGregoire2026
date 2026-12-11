@@ -24,7 +24,6 @@ import { LI, OL, toLowerAlpha } from "zefpdf-lab/ui/List";
 import { TD, TEntry, TH, THeader, Table } from "zefpdf-lab/ui/Table";
 import { H1 } from "zefpdf-lab/ui/Titles";
 import "./index.css";
-import { GGB_HEXAGONE, GGB_PENTAGONE, TPPolygone } from "./TP_Polygone";
 
 const listUnit: ComponentChildren[] = [
   "km",
@@ -37,9 +36,6 @@ const listUnit: ComponentChildren[] = [
   null,
   null,
   "µm",
-  null,
-  null,
-  "nm",
 ];
 
 function UnitTable({ dim = 1, rows = 1 }: { dim?: number; rows?: number }) {
@@ -60,7 +56,7 @@ function UnitTable({ dim = 1, rows = 1 }: { dim?: number; rows?: number }) {
       {Array.from({ length: rows }, () => (
         <TEntry
           style={{ height: "1cm" }}
-          content={Array.from({ length: 13 * dim }, () => (
+          content={Array.from({ length: listUnit.length * dim }, () => (
             <TD />
           ))}
         />
@@ -112,26 +108,27 @@ export default function DistancesEtAnglesActivitesDocument() {
           Comment calculer la distance entre deux points connaissant leur
           position ?
         </LI>
-        <DotLine count={2} />
+        <DotLine count={3} />
         <LI>Calculer la distance entre le lapin et le renard.</LI>
-        <DotLine />
+        <DotLine count={2} />
       </Exercice>
 
       <Exercice title="Conversion de distances">
         <P>À l’aide du tableau de conversion des longueurs, compléter :</P>
         <UnitTable rows={4} />
         {[
-          ["5hm", "m", "km", "dm"],
-          ["3.7m", "dam", "cm", "mm"],
-          ["5.2mm", "cm", "\\mu m", "nm"],
-          ["190dm", "m", "km", "cm"],
+          ["5 hm", "m", "km"],
+          ["3.7 m", "dam", "cm"],
+          ["5.2 mm", "cm", "\\mu m"],
+          ["190 dm", "m", "km"],
         ].map((list) => (
           <LI>
             {list.map((unit, k) => {
               if (k == 0) return <LaTeX tex={unit} />;
               return (
                 <>
-                  = <DotLine width="4cm" /> <LaTeX tex={unit} />
+                  = <DotLine width="6.5cm" />{" "}
+                  <LaTeX noFormatNumber tex={unit} />
                 </>
               );
             })}
@@ -147,9 +144,9 @@ export default function DistancesEtAnglesActivitesDocument() {
           parcourue en faisant :
         </P>
         <LI>un tour de roue ?</LI>
-        <DotLine count={2} />
+        <DotLine count={3} />
         <LI>dix tours de roue ?</LI>
-        <DotLine count={2} />
+        <DotLine count={3} />
       </Exercice>
 
       <Exercice title="Hypoténuse">
@@ -160,6 +157,7 @@ export default function DistancesEtAnglesActivitesDocument() {
             <DotLine count={6} />
           </div>
         </Flex>
+        <DotLine count={2} />
       </Exercice>
 
       <Exercice title="Pythagore">
@@ -167,12 +165,12 @@ export default function DistancesEtAnglesActivitesDocument() {
           Le triangle DEF est rectangle en D avec DE=6 cm et DF=8 cm. Calculer
           EF.
         </LI>
-        <DotLine count={3} />
+        <DotLine count={5} />
         <LI>
           Le triangle KLM est rectangle en K avec KL=5 cm et KM=7 cm. Calculer
           LM.
         </LI>
-        <DotLine count={3} />
+        <DotLine count={5} />
       </Exercice>
 
       <Exercice title="Déménagement">
@@ -186,20 +184,19 @@ export default function DistancesEtAnglesActivitesDocument() {
             <DotLine count={3} />
           </div>
         </Flex>
-        <DotLine count={3} />
+        <DotLine count={5} />
       </Exercice>
-      <PageBreak />
 
       <H1>Aires et Surfaces</H1>
       <Exercice title="Calcul d'aire">
         <P>Trouver l'aire de chacune des formes suivantes.</P>
-        <Flex gap="5mm" align="center">
+        <Flex gap="5mm" align="start">
           <Img src={area_shapes} className="flex-1" />
           <div className="flex-[1.5]">
-            <DotLine count={5} />
+            <DotLine count={6} />
           </div>
         </Flex>
-        <DotLine count={3} />
+        <DotLine count={2} />
       </Exercice>
 
       <Exercice title="Une figure énigmatique">
@@ -210,6 +207,8 @@ export default function DistancesEtAnglesActivitesDocument() {
             <DotLine count={5} />
           </div>
         </Flex>
+
+        <DotLine count={4} />
       </Exercice>
 
       <Exercice title="Une preuve de Pythagore">
@@ -230,7 +229,6 @@ export default function DistancesEtAnglesActivitesDocument() {
             </AnswerBox>
           </div>
         </Flex>
-        <PageBreak />
         <LI>Rappeler l'énoncé du théorème de Pythagore.</LI>
         <DotLine count={3} />
         <LI>
@@ -238,11 +236,11 @@ export default function DistancesEtAnglesActivitesDocument() {
           <LaTeX tex="[AC] = 4cm" /> et <LaTeX tex="[BC] = 5cm" />, calculer
           l'aire des carrés formés par chacun des côtés.
         </LI>
-        <DotLine count={5} />
+        <DotLine count={6} />
         <LI>
           Que remarque-t-on ? Est-ce cohérent avec le théorème de Pythagore ?
         </LI>
-        <DotLine count={5} />
+        <DotLine count={8} />
       </Exercice>
 
       <Exercice title="Aire et cadastre">
@@ -268,9 +266,8 @@ export default function DistancesEtAnglesActivitesDocument() {
             Plan du champ
           </Img>
         </Flex>
-        <DotLine count={4} />
+        <DotLine count={6} />
       </Exercice>
-      <PageBreak />
       <H1>Volumes et Solides</H1>
 
       <Exercice title="Calcul de volume">
@@ -299,13 +296,13 @@ export default function DistancesEtAnglesActivitesDocument() {
               Calculer le volume du pavé droit à partir duquel a été formé le
               casier.
             </LI>
-            <DotLine count={3} />
+            <DotLine count={5} />
           </div>
         </Flex>
         <LI>Calculer le volume intérieur d'un compartiment.</LI>
-        <DotLine count={3} />
+        <DotLine count={4} />
         <LI>En déduire le volume de plastique.</LI>
-        <DotLine count={3} />
+        <DotLine count={4} />
       </Exercice>
 
       <Exercice title="Volume d'un solide">
@@ -320,6 +317,7 @@ export default function DistancesEtAnglesActivitesDocument() {
             <DotLine count={5} />
           </div>
         </Flex>
+        <DotLine count={3} />
       </Exercice>
 
       <H1>Angles</H1>
@@ -330,15 +328,15 @@ export default function DistancesEtAnglesActivitesDocument() {
         </LI>
         <DotLine count={2} />
         <LI>Compléter le tableau suivant :</LI>
-        <Table className="w-4/5 mx-auto">
+        <Table className="w-4/5 mx-auto table-fixed">
           <TEntry
             header={
               <>
                 <LaTeX tex="\theta" /> (degrés)
               </>
             }
-            content={[244, null, 120, null, 217, null, 261, null, 340].map(
-              (k) => (k ? <LaTeX tex={`${k}°`} /> : <DotLine />),
+            content={[180, null, 120, null, 360].map((k) =>
+              k ? <LaTeX tex={`${k}°`} /> : <DotLine />,
             )}
           />
           <TEntry
@@ -348,14 +346,10 @@ export default function DistancesEtAnglesActivitesDocument() {
               </>
             }
             content={[
+              "\\pi",
+              "\\large \\frac{\\pi}{ 3}",
               null,
-              "\\large \\frac{38\\pi}{ 36}",
-              null,
-              "\\large \\frac{56\\pi}{ 36}",
-              null,
-              "\\large \\frac{50\\pi}{ 45}",
-              null,
-              "\\large \\frac{22\\pi}{ 15}",
+              "\\large \\frac{5\\pi}{ 6}",
               null,
             ].map((k) => (k ? <LaTeX tex={k} /> : <DotLine />))}
           />
@@ -367,9 +361,10 @@ export default function DistancesEtAnglesActivitesDocument() {
             <DotLine count={3} />
           </div>
         </Flex>
+        <DotLine count={2} />
       </Exercice>
 
-      <TPPolygone
+      {/* <TPPolygone
         nom="l'hexagone"
         cote="3.5"
         coteFigure="4.5"
@@ -380,7 +375,7 @@ export default function DistancesEtAnglesActivitesDocument() {
         cote="5"
         coteFigure="5"
         href={GGB_PENTAGONE}
-      />
+      /> */}
     </Activites>
   );
 }

@@ -1,0 +1,6 @@
+/* Les en-têtes « Sujet n » sont générés dans index.tsx (un @page par sujet). */
+@page {
+  @bottom-center {
+    content: none;
+  }
+}
