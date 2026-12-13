@@ -265,7 +265,7 @@ export function Evaluation({
   ]).map(({ props }) => exerciceScale(props));
   const total = sum(exercices.filter((e) => !e.bonus).map((e) => e.points));
   return (
-    <Document title={`${title} - ${suffix}`} {...props}>
+    <Document title={`${title}${suffix &&  ` - ${suffix}`}`} {...props}>
       <SummaryContext.Provider value={exercices}>
         <Synthesis total={total} hideNoteCorrection={hideNoteCorrection} />
         {children}
