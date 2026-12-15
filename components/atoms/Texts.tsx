@@ -6,13 +6,15 @@ export interface TextProps extends ComponentProps {
   color?: string;
   indent?: string | number;
   size?: string | number;
+  inline?: boolean;
 }
 
 function mergeTextStyle(textProps: TextProps) {
-  const { style, align, size, color, indent } = textProps;
+  const { style, inline, align, size, color, indent } = textProps;
   return mergeStyle(style, {
     color,
     textAlign: align,
+    display: inline ? "inline" : undefined,
     "--text--indent": indent,
     "--text--fontsize": size,
   });

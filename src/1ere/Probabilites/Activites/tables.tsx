@@ -2,7 +2,7 @@ import { Details } from "@components/atoms/Texts";
 import type { ComponentChild } from "preact";
 import { DotLine } from "zefpdf-lab/ui/Inputs";
 import { LaTeX } from "zefpdf-lab/ui/LaTeX";
-import { TD, Table, TEntry, THeader } from "zefpdf-lab/ui/Table";
+import { Table, TD, TEntry, THeader } from "zefpdf-lab/ui/Table";
 
 /* Activité 1 — tableau des résultats des cinq parties. */
 export function RegleTable({
@@ -25,7 +25,7 @@ export function RegleTable({
   ];
   const vide = Array.from({ length: 5 }, () => "");
   return (
-    <Table className="w-9/10 mx-auto">
+    <Table className="w-9/10 mx-auto" cellPadding={"1"}>
       <THeader content={[title, ...parties]} />
       <TEntry
         header={`Nombre de fois où la somme est « ${s1} »`}

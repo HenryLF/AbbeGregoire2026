@@ -1,5 +1,5 @@
-import { Qr } from "@components/atoms/Qr";
 import { Pill } from "@components/atoms/Decorator";
+import { Qr } from "@components/atoms/Qr";
 import { Details, P, S } from "@components/atoms/Texts";
 import { Activites } from "@components/doctype/Activites";
 import { Doc } from "@components/section/Doc";
@@ -43,10 +43,7 @@ function JeuxDeDe() {
       </Doc>
 
       <div className="float-right">
-        <Qr
-          href="https://1drv.ms/x/c/3c96ca2a0c5556d2/IQD_e_1gJxAkQ6GrXksMqb_hAco4-45Y6xzEjr0aYTRPsps?e=lENfgn"
-          size={76}
-        >
+        <Qr href="https://1drv.ms/x/c/3c96ca2a0c5556d2/IQD_e_1gJxAkQ6GrXksMqb_hAco4-45Y6xzEjr0aYTRPsps?e=lENfgn">
           Fichier Excel
         </Qr>
       </div>
@@ -234,7 +231,6 @@ function RepresentationsGraphiques() {
           },
         ]}
       />
-
       <LI>
         Conjecturer une relation générale de calcul de la probabilité{" "}
         <LaTeX tex="p(\overline{S})" /> en reliant avec la bonne relation :
@@ -294,11 +290,11 @@ function TableauCroiseCasques() {
       <SubQuestion count={1}>
         <LI>
           Traduire par une phrase l’événement <LaTeX tex="\overline{M}" /> :
-        <DotLine inline/>
+          <DotLine inline />
         </LI>
         <LI>
           Traduire par une phrase l’événement <LaTeX tex="\overline{F}" /> :
-        <DotLine inline/>
+          <DotLine inline />
         </LI>
       </SubQuestion>
 
@@ -460,11 +456,11 @@ function ProbabilitesSurLeChantier() {
       <SubQuestion count={1}>
         <LI>
           Définir par une phrase l’événement <LaTeX tex="\overline{D}" /> :
-        <DotLine inline />
+          <DotLine inline />
         </LI>
         <LI>
           Définir par une phrase l’événement <LaTeX tex="D \cap E" /> :
-        <DotLine inline/>
+          <DotLine inline />
         </LI>
         <LI>Calculer les probabilités suivantes :</LI>
         <Answers texs={["p(D) = ", "p(\\overline{D}) = "]} />
@@ -556,11 +552,11 @@ function ProbabilitesSurLeChantier() {
         <Answers texs={["p(R) = ", "p(P) = "]} />
         <LI>
           Définir par une phrase l’événement <LaTeX tex="R \cap P" /> :
-        <DotLine inline/>
+          <DotLine inline />
         </LI>
         <LI>
           Calculer la probabilité <LaTeX tex="p(R \cap P)" /> :
-        <DotLine inline/>
+          <DotLine inline />
         </LI>
       </SubQuestion>
       <LI count={3}>
@@ -626,7 +622,7 @@ function ProbabilitesSurLeChantier() {
         <DotLine count={2} />
         <LI>
           Définir par une phrase l’événement <LaTeX tex="M \cap L" /> :
-        <DotLine inline/>
+          <DotLine inline />
         </LI>
         <LI>
           Calculer la probabilité <LaTeX tex="p(M \cap L)" /> à{" "}
@@ -751,7 +747,7 @@ function DefautDeCanalisations() {
             produites par les deux ateliers. Toutes les canalisations ont la
             même probabilité d’être choisies. On considère les événements
             suivants :
-            <UL >
+            <UL>
               <LI>
                 <LaTeX tex="A_1" /> : « la canalisation prélevée provient de
                 l’atelier 1 » ;
@@ -820,17 +816,11 @@ function DefautDeCanalisations() {
           <LaTeX tex="p(D)" />, <LaTeX tex="p_D(A_1)" /> et{" "}
           <LaTeX tex="p(A_1 \cap D)" /> :
         </LI>
-        <Flex gap="5mm">
-          <Options columns={1} className="flex-1">
-            <LaTeX tex="p(D) = p_D(A_1) \times p(A_1 \cap D)" />
-          </Options>
-          <Options columns={1} className="flex-1">
-            <LaTeX tex="p_D(A_1) = p(D) \times p(A_1 \cap D)" />
-          </Options>
-          <Options columns={1} className="flex-1">
-            <LaTeX tex="p_D(A_1) = \frac{p(A_1 \cap D)}{p(D)}" />
-          </Options>
-        </Flex>
+        <Options columns={3}>
+          <LaTeX tex="p(D) = p_D(A_1) \times p(A_1 \cap D)" />
+          <LaTeX tex="p_D(A_1) = p(D) \times p(A_1 \cap D)" />
+          <LaTeX tex="p_D(A_1) = \frac{p(A_1 \cap D)}{p(D)}" />
+        </Options>
         <LI>
           Soit la probabilité <LaTeX tex="p_{\overline{D}}(A_2)" />, exprimer
           par une phrase la signification de cette probabilité :
@@ -968,10 +958,10 @@ function Depistage() {
         Calculer la probabilité d’être malade sachant que la personne a un test
         négatif.
       </LI>
-      <DotLine count={2} />
+      <DotLine count={3} />
+      <PageBreak />
       <LI count={6}>Calculer la probabilité d’avoir un test positif.</LI>
       <DotLine count={2} />
-      <PageBreak/>
       <LI count={7}>
         Calculer la probabilité d’être malade sachant que la personne a un test
         positif.
