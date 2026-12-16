@@ -77,10 +77,10 @@ export function Note({
   );
 }
 
-export function Important({ className, style, color, ...props }: TextProps) {
+export function Important({ className, color, ...props }: TextProps) {
   return (
     <div
-      style={mergeStyle(style, { "--strong--color": color })}
+      style={mergeTextStyle(props)}
       className={cx(className, s.important)}
       {...props}
     />
