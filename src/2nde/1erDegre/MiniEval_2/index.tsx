@@ -34,8 +34,8 @@ export default function () {
           <LI>Combien de livres sont posés sur le tabouret ?</LI>
           <Options>
             <>9</>
-            <>3</>
             <>7</>
+            <>6</>
             <>5</>
           </Options>
 
