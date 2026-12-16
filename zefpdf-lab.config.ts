@@ -1,6 +1,6 @@
 import { defineConfig } from "zefpdf-lab";
 
-const target = "src/1ere/SuiteArithmetiques/ActivitesGGB";
+const target = "src/2nde/1erDegre/MiniEval_2";
 // Paths are relative to this file. CLI flags (--engine, --out, --outdir,
 // --port) override these values.
 //

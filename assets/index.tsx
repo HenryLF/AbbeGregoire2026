@@ -40,6 +40,9 @@ export { default as chemistryStateChangeMolecules } from "./chemistry/stateChang
 export { default as chemistryStateTransition } from "./chemistry/stateTransition.svg";
 export { default as chemistryTemperatureColdHot } from "./chemistry/temperatureColdHot.svg";
 export { default as chemistryWaterStates } from "./chemistry/waterStates.svg";
+export { default as equationsBookPile1 } from "./equations/bookPile1.svg";
+export { default as equationsBookPile2 } from "./equations/bookPile2.svg";
+export { default as equationsBookPile3 } from "./equations/bookPile3.svg";
 export { default as equationsProblemFlower } from "./equations/problemFlower.svg";
 export { default as functionsAbriPiscine } from "./functions/abri-piscine.png";
 export { default as functionsDecrEx } from "./functions/decr-ex.png";
