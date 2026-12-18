@@ -10,6 +10,7 @@ import { Doc } from "@components/section/Doc";
 import { Call, SubQuestion } from "@components/section/Exercice";
 import { Flex, H4, LaTeX, LI } from "zefpdf-lab/ui";
 import { PageBreak } from "zefpdf-lab/ui/Pages";
+import "../../1ere.css"
 
 export default function () {
   return (

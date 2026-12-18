@@ -6,6 +6,7 @@ import {
     NoteLines,
 } from "@components/doctype/Evaluation";
 import { LaTeX } from "zefpdf-lab/ui";
+import "../../2nd.css"
 
 const eqs = [
   { tex: "x + 5 = 12", lines: 3 },
@@ -30,7 +31,6 @@ export default function () {
       <Qr
         href="https://www.equation.zubbat.site"
         className={"float-right"}
-        size={50}
       />
       <EvalExercice title="Résoudre les équations suivantes" hideNoteBox>
         <P>
