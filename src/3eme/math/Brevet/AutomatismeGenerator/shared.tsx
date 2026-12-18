@@ -1,5 +1,6 @@
 import type { ExerciceProps } from "@components/section/Exercice";
 import type { VNode } from "preact";
+import { DotLine } from "zefpdf-lab/ui/Inputs";
 import { LaTeX } from "zefpdf-lab/ui/LaTeX";
 import { Flex } from "zefpdf-lab/ui/Layout";
 import type { Rng } from "./random";
@@ -13,6 +14,11 @@ export interface Generator {
 }
 
 export const L = ({ tex }: { tex: string }) => <LaTeX tex={tex} />;
+
+/** Lignes pointillées pour répondre sous l'énoncé (pas pour les QCM). */
+export const Reponse = ({ lines = 1 }: { lines?: number }) => (
+  <DotLine count={lines} lineStyle="dotted" />
+);
 
 /** Série de valeurs espacées sur une ligne. */
 export const Serie = ({ values }: { values: (string | number)[] }) => (

@@ -1,6 +1,6 @@
 import { P } from "@components/atoms/Texts";
 import { Exercice } from "@components/section/Exercice";
-import { Serie, type Generator } from "../shared";
+import { Reponse, Serie, type Generator } from "../shared";
 
 /** Retrouver les quatre diviseurs d'un nombre dans une liste. */
 export const diviseurs: Generator = {
@@ -20,6 +20,7 @@ export const diviseurs: Generator = {
           Recopier les quatre nombres de la liste suivante qui divisent {n}.
         </P>
         <Serie values={[...divisors, ...others].sort((a, b) => a - b)} />
+        <Reponse />
       </Exercice>
     );
   },

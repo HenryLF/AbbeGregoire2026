@@ -1,7 +1,7 @@
 import { P } from "@components/atoms/Texts";
 import { Exercice } from "@components/section/Exercice";
 import type { Rng } from "../random";
-import { fr, Serie, type Generator } from "../shared";
+import { fr, Reponse, Serie, type Generator } from "../shared";
 
 /** Série déjà rangée, en contexte : tailles de joueurs. */
 function tailles(rand: Rng) {
@@ -57,6 +57,9 @@ export const mediane: Generator = {
   theme: "Médiane",
   generate(rand) {
     const variant = rand.pick([tailles, serieCourte, serieLongue]);
-    return <Exercice title={this.theme}>{variant(rand)}</Exercice>;
+    return <Exercice title={this.theme}>
+        {variant(rand)}
+        <Reponse />
+      </Exercice>;
   },
 };

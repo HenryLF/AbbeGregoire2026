@@ -16,6 +16,8 @@ export { default as algebraTruck1 } from "./algebra/truck1.png";
 export { default as algebraTruck2 } from "./algebra/truck2.png";
 export { default as algebraTruck3 } from "./algebra/truck3.png";
 export { default as brevetCone } from "./brevet/cone.png";
+export { default as brevetScratchCalcul } from "./brevet/scratch-calcul.png";
+export { default as brevetScratchPolygone } from "./brevet/scratch-polygone.png";
 export { default as brevetSituation1 } from "./brevet/situation-1.png";
 export { default as brevetSituation2 } from "./brevet/situation-2.png";
 export { default as brevetSituation3 } from "./brevet/situation-3.png";

@@ -2,7 +2,7 @@ import { P } from "@components/atoms/Texts";
 import { Exercice } from "@components/section/Exercice";
 import { Options } from "zefpdf-lab/ui/Inputs";
 import type { Rng } from "../random";
-import { fr, L, unique, type Generator } from "../shared";
+import { fr, L, Reponse, unique, type Generator } from "../shared";
 
 /** Problème : calcul d'un prix après une augmentation ou une réduction. */
 function evolution(rand: Rng) {
@@ -10,10 +10,13 @@ function evolution(rand: Rng) {
   const rate = rand.pick([10, 20, 30, 40, 50]);
   const verb = rand.pick(["augmente", "diminue"]);
   return (
-    <P>
-      Le prix d’un article coûtant {price} € {verb} de {rate} %. Indiquer le
-      calcul qui permet de trouver le nouveau prix.
-    </P>
+    <>
+      <P>
+        Le prix d’un article coûtant {price} € {verb} de {rate} %. Indiquer le
+        calcul qui permet de trouver le nouveau prix.
+      </P>
+      <Reponse />
+    </>
   );
 }
 
@@ -28,10 +31,13 @@ function fraction(rand: Rng) {
     [25, [1, 2, 3, 4, 6]],
   ] as const);
   return (
-    <P>
-      Écrire la fraction <L tex={`\\dfrac{${rand.pick(nums)}}{${den}}`} /> sous
-      forme de pourcentage.
-    </P>
+    <>
+      <P>
+        Écrire la fraction <L tex={`\\dfrac{${rand.pick(nums)}}{${den}}`} />{" "}
+        sous forme de pourcentage.
+      </P>
+      <Reponse />
+    </>
   );
 }
 

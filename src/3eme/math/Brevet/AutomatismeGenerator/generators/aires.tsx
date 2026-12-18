@@ -1,7 +1,7 @@
 import { Details, P } from "@components/atoms/Texts";
 import { Exercice } from "@components/section/Exercice";
 import { Flex } from "zefpdf-lab/ui/Layout";
-import { type Generator } from "../shared";
+import { Reponse, type Generator } from "../shared";
 
 /** Schémas (pas à l'échelle) : le carreau carré et la surface rectangulaire. */
 const Carrelage = ({
@@ -62,6 +62,7 @@ export const aires: Generator = {
         </P>
         <Carrelage side={side} width={columns * side} height={rows * side} />
         <Details align="center">Les schémas ne sont pas à l’échelle.</Details>
+        <Reponse />
       </Exercice>
     );
   },

@@ -1,7 +1,7 @@
 import { P } from "@components/atoms/Texts";
 import { Exercice } from "@components/section/Exercice";
 import type { Rng } from "../random";
-import { fr, type Generator } from "../shared";
+import { fr, Reponse, type Generator } from "../shared";
 
 /** Problème : deux longueurs dans des unités différentes à soustraire. */
 function armoire(rand: Rng) {
@@ -12,12 +12,15 @@ function armoire(rand: Rng) {
     ["un réfrigérateur", rand.int(150, 200, 5)],
   ] as const);
   return (
-    <P>
-      Dans une pièce de {fr(room / 100, 2)} m de hauteur, on place {object} de{" "}
-      {size} cm de hauteur. Calculer la distance entre le haut de{" "}
-      {object.replace(/^une? /, (m) => (m == "un " ? "ce " : "cette "))} et le
-      plafond.
-    </P>
+    <>
+      <P>
+        Dans une pièce de {fr(room / 100, 2)} m de hauteur, on place {object} de{" "}
+        {size} cm de hauteur. Calculer la distance entre le haut de{" "}
+        {object.replace(/^une? /, (m) => (m == "un " ? "ce " : "cette "))} et le
+        plafond.
+      </P>
+      <Reponse lines={2} />
+    </>
   );
 }
 
@@ -34,9 +37,12 @@ function directe(rand: Rng) {
   // un chiffre après la virgule, non nul
   const value = (rand.int(1, 99) * 10 + rand.int(1, 9)) / 10;
   return (
-    <P>
-      Convertir {fr(value, 1)} {from} en {to}.
-    </P>
+    <>
+      <P>
+        Convertir {fr(value, 1)} {from} en {to}.
+      </P>
+      <Reponse />
+    </>
   );
 }
 

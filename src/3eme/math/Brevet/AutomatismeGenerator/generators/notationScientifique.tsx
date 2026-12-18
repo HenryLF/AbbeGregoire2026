@@ -1,14 +1,19 @@
 import { P } from "@components/atoms/Texts";
 import { Exercice } from "@components/section/Exercice";
 import { Options } from "zefpdf-lab/ui/Inputs";
-import { fr, L, type Generator } from "../shared";
+import { fr, L, Reponse, type Generator } from "../shared";
 import type { Rng } from "../random";
 
 /** Écrire un grand nombre entier en notation scientifique. */
 function grandNombre(rand: Rng) {
   const mantissa = rand.pick([12, 15, 24, 35, 47, 68, 125, 302, 4, 7]);
   const value = mantissa * 10 ** rand.int(4, 6);
-  return <P>Écrire la notation scientifique de {fr(value)}.</P>;
+  return (
+    <>
+      <P>Écrire la notation scientifique de {fr(value)}.</P>
+      <Reponse />
+    </>
+  );
 }
 
 /** QCM : reconnaître l'écriture scientifique d'un petit nombre décimal. */

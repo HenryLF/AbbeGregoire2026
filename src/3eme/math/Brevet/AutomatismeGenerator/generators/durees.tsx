@@ -1,6 +1,6 @@
 import { P } from "@components/atoms/Texts";
 import { Exercice } from "@components/section/Exercice";
-import { type Generator } from "../shared";
+import { Reponse, type Generator } from "../shared";
 
 /** Conversion entre minutes et heures-minutes, dans un sens ou dans l'autre. */
 export const durees: Generator = {
@@ -17,6 +17,7 @@ export const durees: Generator = {
             Exprimer {hours} h {minutes} min en minutes.
           </P>
         )}
+        <Reponse />
       </Exercice>
     );
   },

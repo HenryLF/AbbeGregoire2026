@@ -1,6 +1,6 @@
 import { P } from "@components/atoms/Texts";
 import { Exercice } from "@components/section/Exercice";
-import { type Generator } from "../shared";
+import { Reponse, type Generator } from "../shared";
 
 /** Vitesse moyenne à partir d'une distance et d'une durée en heures entières. */
 export const vitesseMoyenne: Generator = {
@@ -21,6 +21,7 @@ export const vitesseMoyenne: Generator = {
           {mobile} parcourt {speed * hours} km en {hours} heures. Calculer sa
           vitesse moyenne en km/h.
         </P>
+        <Reponse />
       </Exercice>
     );
   },

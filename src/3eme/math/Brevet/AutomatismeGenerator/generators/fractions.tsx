@@ -1,7 +1,7 @@
 import { P } from "@components/atoms/Texts";
 import { Exercice } from "@components/section/Exercice";
 import type { Rng } from "../random";
-import { L, type Generator } from "../shared";
+import { L, Reponse, type Generator } from "../shared";
 
 /** Fraction simple d'un nombre : « le quart de 20 ». */
 function fractionDe(rand: Rng) {
@@ -37,6 +37,9 @@ export const fractions: Generator = {
   theme: "Fractions",
   generate(rand) {
     const variant = rand.pick([fractionDe, produit]);
-    return <Exercice title={this.theme}>{variant(rand)}</Exercice>;
+    return <Exercice title={this.theme}>
+        {variant(rand)}
+        <Reponse />
+      </Exercice>;
   },
 };

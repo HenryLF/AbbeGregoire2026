@@ -1,7 +1,7 @@
 import { P } from "@components/atoms/Texts";
 import { Exercice } from "@components/section/Exercice";
 import { Flex } from "zefpdf-lab/ui/Layout";
-import { fr, type Generator } from "../shared";
+import { fr, Reponse, type Generator } from "../shared";
 
 /** Verre doseur d'un litre gradué en quarts de litre. */
 const VerreDoseur = () => {
@@ -39,11 +39,14 @@ export const lectureGraphique: Generator = {
     ]);
     return (
       <Exercice title={this.theme}>
-        <Flex align="center" justify="space-between">
-          <P>
-            Sur le verre doseur ci-contre, quelle graduation correspond à{" "}
-            {volume} ?
-          </P>
+        <Flex align="center" justify="space-between" gap="5mm">
+          <div className="grow">
+            <P>
+              Sur le verre doseur ci-contre, quelle graduation correspond à{" "}
+              {volume} ?
+            </P>
+            <Reponse />
+          </div>
           <VerreDoseur />
         </Flex>
       </Exercice>

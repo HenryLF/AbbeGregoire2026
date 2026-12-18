@@ -2,8 +2,6 @@ import type { ExerciceProps } from "@components/section/Exercice";
 import "@styles/base.css";
 import type { VNode } from "preact";
 import { Document } from "zefpdf-lab/ui/Document";
-import { Flex } from "zefpdf-lab/ui/Layout";
-import { Page } from "zefpdf-lab/ui/Pages";
 import { generators } from "./generators";
 import "./index.css";
 import { createRng } from "./random";
@@ -15,13 +13,45 @@ const config = {
   /** Nombre d'exercices par sujet, chacun d'un thème différent. */
   perPage: 6,
   /** Graine du tirage : la changer donne d'autres sujets. */
-  seed: 2026,
+  seed: "3pmSJ 18122026",
   /**
    * `true` : tous les sujets portent sur les mêmes thèmes, dans le même ordre
    * (seules les valeurs changent). `false` : chaque sujet tire ses thèmes.
    */
   sameThemes: false,
+  /**
+   * Thèmes autorisés dans le tirage, par leur nom (le titre de l'exercice) ;
+   * `null` : tous les générateurs de `./generators`.
+   */
+  include: null as string[] | null,
+  /** Thèmes écartés du tirage ; l'emporte sur `include`. */
+  exclude: [
+    "Solides",
+    "Équations",
+    "Angles",
+    "Graphiques de proportionnalité",
+    "Théorème de Thalès",
+    "Trigonométrie",
+  ],
 };
+
+/** Les générateurs retenus par `include` / `exclude`, dans l'ordre de la liste. */
+function selectThemes(
+  all: Generator[],
+  { include, exclude }: Pick<typeof config, "include" | "exclude">,
+): Generator[] {
+  const known = all.map((g) => g.theme);
+  const unknown = [...(include ?? []), ...exclude].filter(
+    (theme) => !known.includes(theme),
+  );
+  if (unknown.length)
+    throw new Error(
+      `Thème(s) inconnu(s) : ${unknown.join(", ")}. Thèmes disponibles : ${known.join(", ")}.`,
+    );
+  return all.filter(
+    (g) => (include?.includes(g.theme) ?? true) && !exclude.includes(g.theme),
+  );
+}
 
 /**
  * Choisit les thèmes de chaque sujet : `perPage` thèmes distincts par page.
@@ -34,7 +64,7 @@ function drawThemes(
 ): Generator[][] {
   if (perPage > all.length)
     throw new Error(
-      `${perPage} exercices par page demandés, mais seulement ${all.length} thèmes.`,
+      `${perPage} exercices par page demandés, mais seulement ${all.length} thèmes retenus.`,
     );
   const rand = createRng(seed).fork("themes");
   if (sameThemes) {
@@ -60,7 +90,10 @@ function drawThemes(
  * de la graine, de la page et du thème. Ajouter un thème ou changer `perPage`
  * ne modifie donc pas les valeurs des autres exercices.
  */
-const pages: VNode<ExerciceProps>[][] = drawThemes(generators, config).map(
+const pages: VNode<ExerciceProps>[][] = drawThemes(
+  selectThemes(generators, config),
+  config,
+).map(
   (themes, k) =>
     themes.map((g) =>
       g.generate(createRng(config.seed).fork(`${k + 1}/${g.theme}`)),
@@ -77,24 +110,23 @@ export default function () {
           __html: pages
             .map(
               (_, k) =>
-                `@page sujet-${k + 1} { size: A4; @top-center { content: "Brevet – Automatismes · Sujet ${k + 1}"; } }`,
+                `@page sujet-${k + 1} { size: A4; @top-center { content: "Brevet – Automatismes · Sujet ${k + 1}"; }; @bottom-right {content :  "seed : ${config.seed}"; font-size : 10px }}`,
             )
             .join("\n"),
         }}
       />
       {pages.map((p, k) => (
-        <Page
-          page={`sujet-${k + 1}`}
-          style={{ counterReset: "exercice-count" }}
+        // un sujet par page ; les exercices se suivent, chacun avec ses
+        // lignes de réponse
+        <div
+          style={{
+            page: `sujet-${k + 1}`,
+            breakBefore: k ? "page" : undefined,
+            counterReset: "exercice-count",
+          }}
         >
-          {/* hauteur d'une page ; chaque exercice reçoit une part égale de la
-              place restante (espace de réponse sous l'énoncé) */}
-          <Flex dir="column" style={{ height: "100vh" }}>
-            {p.map((ex) => (
-              <div style={{ flex: "1 1 auto" }}>{ex}</div>
-            ))}
-          </Flex>
-        </Page>
+          {p}
+        </div>
       ))}
     </Document>
   );

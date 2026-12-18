@@ -1,6 +1,6 @@
 import { P } from "@components/atoms/Texts";
 import { Exercice } from "@components/section/Exercice";
-import { L, type Generator } from "../shared";
+import { L, Reponse, type Generator } from "../shared";
 
 /** Valeur d'une expression ax ± b pour une valeur de x donnée. */
 export const calculLitteral: Generator = {
@@ -25,6 +25,7 @@ export const calculLitteral: Generator = {
             <L tex={`x = ${x}`} />.
           </P>
         )}
+        <Reponse />
       </Exercice>
     );
   },

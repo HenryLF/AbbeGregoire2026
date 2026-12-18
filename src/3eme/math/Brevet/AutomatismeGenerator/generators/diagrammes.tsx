@@ -2,7 +2,7 @@ import { P } from "@components/atoms/Texts";
 import { Exercice } from "@components/section/Exercice";
 import { Chart } from "zefpdf-lab/ui/Chart";
 import type { Rng } from "../random";
-import { type Generator } from "../shared";
+import { Reponse, type Generator } from "../shared";
 
 /** Diagramme circulaire en niveaux de gris, légende à droite. */
 const Camembert = ({
@@ -12,7 +12,7 @@ const Camembert = ({
   labels: string[];
   data: number[];
 }) => (
-  <div className="w-2/5 mx-auto">
+  <div className="w-1/3 mx-auto">
     <Chart
       width={500}
       height={250}
@@ -88,6 +88,7 @@ export const diagrammes: Generator = {
           Déterminer {rand.pick(context.ask)}.
         </P>
         <Camembert labels={rand.sample(context.labels, 4)} data={effectifs(rand)} />
+        <Reponse />
       </Exercice>
     );
   },

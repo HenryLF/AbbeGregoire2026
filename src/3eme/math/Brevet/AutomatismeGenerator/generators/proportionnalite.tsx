@@ -1,7 +1,7 @@
 import { P } from "@components/atoms/Texts";
 import { Exercice } from "@components/section/Exercice";
 import type { Rng } from "../random";
-import { type Generator } from "../shared";
+import { Reponse, type Generator } from "../shared";
 
 /** Tableau presque proportionnel : une seule valeur s'écarte du coefficient. */
 function tableau(rand: Rng) {
@@ -57,6 +57,9 @@ export const proportionnalite: Generator = {
   theme: "Proportionnalité",
   generate(rand) {
     const variant = rand.pick([tableau, recette]);
-    return <Exercice title={this.theme}>{variant(rand)}</Exercice>;
+    return <Exercice title={this.theme}>
+        {variant(rand)}
+        <Reponse lines={2} />
+      </Exercice>;
   },
 };
